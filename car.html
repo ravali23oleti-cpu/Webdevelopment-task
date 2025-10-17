@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+</head>
+<body>
+
+const parkedCars = new Map();
+const ratePerHour = 10;
+document.getElementById('parkForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const plate = document.getElementById('parkPlate').value.trim().toUpperCase();
+    const message = document.getElementById('parkMessage');
+    if (parkedCars.has(plate)) {
+        message.textContent = `Car ${plate} is already parked.`;
+        message.style.color = 'red';
+    } else if (parkedCars.size >= 5) {
+        message.textContent = 'Parking Full! Cannot park more cars.';
+        message.style.color = 'red';
+    } else {
+        parkedCars.set(plate, Date.now());
+        message.textContent = `Car ${plate} parked successfully.`;
+        message.style.color = 'green';
+    }
+    this.reset();
+});
+document.getElementById('exitForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const plate = document.getElementById('exitPlate').value.trim().toUpperCase();
+    const message = document.getElementById('exitMessage');
+    if (!parkedCars.has(plate)) 
+
+</body>
+</html>
